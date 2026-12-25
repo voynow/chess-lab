@@ -1,0 +1,81 @@
+/* What every app shares: chess.com's look (warm charcoal, green and cream board, raised green buttons, rounded
+   panels), the top bar inside each app, and the landing page. Each app's own sheet is scoped to .app-<name>. */
+:root {
+  color-scheme: dark;
+  --page: #302e2b; --panel: #262522; --control: #3c3a37; --edge: #211f1c;
+  --raised: #3c3a37; --line: #3b3936; --faint: #55524d; --other: #85817b;
+  --white: #ffffff; --soft: #b8b5b1; --black: #76726c; --accent: #81b64c; --bad: #ff9a8f;
+  --action: #5d9948; --action-hover: #6aa853; --action-edge: #3f6b30;
+  --square-light: #ebecd0; --square-dark: #739552; --square-dark-ink: #5f7d42;
+  --piece-white: #ffffff; --piece-black: #3b3937; --bar-black: #403d39; --arrow: #ffaa00; --cream: #ebecd0;
+  --last: rgb(255 255 51 / .45); --try: rgb(129 182 76 / .75); --picked: rgb(255 255 51 / .55); --hint: rgb(0 0 0 / .18);
+  --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23b8b5b1' stroke-width='1.6'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5'/%3E%3C/svg%3E");
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--white); font: 15px/1.5 system-ui, sans-serif; }
+h1, h2, p { margin: 0; padding: 0; }
+h1 { font-size: 28px; font-weight: 800; line-height: 1.25; letter-spacing: -.015em; }
+h2 { font-size: 18px; font-weight: 700; line-height: 1.35; }
+a { color: var(--white); text-decoration-color: var(--faint); text-underline-offset: 4px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.app-eval { font-variant-numeric: tabular-nums; }
+
+/* top bar: the brand, one tab per app, then the open app's own controls */
+.top { background: var(--panel); position: sticky; top: 0; z-index: 20; }
+.top > div { display: flex; align-items: center; gap: 36px; max-width: 1240px; height: 60px; margin: 0 auto; padding: 0 24px; }
+.brand { display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 800; text-decoration: none; white-space: nowrap; }
+.brand svg { width: 18px; height: 22px; fill: var(--accent); }
+.top nav { display: flex; gap: 26px; align-self: stretch; }
+.top nav a { font-weight: 600; display: flex; align-items: center; color: var(--soft); text-decoration: none; border-block: 2px solid transparent; }
+.top nav a:hover { color: var(--white); }
+.top nav a[aria-current] { color: var(--white); border-bottom-color: var(--accent); }
+.brand, .top nav { flex: none; }
+.end { flex: 1 1 0; min-width: 0; display: flex; justify-content: flex-end; align-items: center; gap: 22px; }
+.end select { min-width: 0; }
+/* full-width pages (a lesson): the bar spans the screen too */
+.app-coach:has(main.full) .top > div { max-width: none; padding: 0 28px; }
+.top .end > a { color: var(--soft); font-weight: 600; text-decoration: none; white-space: nowrap; }
+.top .end > a:hover { color: var(--white); }
+
+/* landing: centered, no bar. A faint board fades in from the top, behind a soft green light. */
+.landing { position: relative; min-height: 100vh; min-height: 100svh; display: grid; place-items: center; padding: 72px 24px; overflow: hidden; isolation: isolate; }
+.landing::before { content: ''; position: absolute; inset: 0; z-index: -1;
+  background: conic-gradient(rgb(255 255 255 / .03) 25%, transparent 0 50%, rgb(255 255 255 / .03) 0 75%, transparent 0) center top / 88px 88px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 10%, transparent 75%); }
+.landing::after { content: ''; position: absolute; inset: -20% 0 auto; height: 70%; z-index: -1; pointer-events: none;
+  background: radial-gradient(ellipse 45% 55% at 50% 0%, rgb(129 182 76 / .14), transparent 70%); }
+.landing-inner { width: 100%; max-width: 620px; }
+.landing h1 { font-size: clamp(48px, 9vw, 76px); line-height: 1; letter-spacing: -.045em; }
+.lede { color: var(--soft); font-size: clamp(17px, 2.2vw, 20px); margin-top: 16px; }
+.landing ul { list-style: none; margin: 56px 0 0; padding: 0; display: grid; gap: 12px; }
+.landing li a { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; gap: 18px; align-items: center; padding: 20px 22px;
+  background: rgb(38 37 34 / .85); border: 1px solid var(--line); border-radius: 12px; text-decoration: none;
+  transition: background .2s, border-color .2s, transform .2s cubic-bezier(.2, .8, .2, 1); }
+.landing li a:hover, .landing li a:focus-visible { background: var(--control); border-color: rgb(129 182 76 / .55); transform: translateY(-1px); }
+.landing li a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.landing .mark { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 10px; background: var(--control); transition: background .2s; }
+.landing li a:hover .mark { background: var(--page); }
+.landing .mark svg { width: 22px; height: 26px; fill: var(--accent); }
+.landing .text b { display: block; font-size: 19px; font-weight: 700; letter-spacing: -.015em; }
+.landing .text span { display: block; color: var(--soft); font-size: 14.5px; margin-top: 3px; }
+.landing .open { display: flex; align-items: center; gap: 6px; color: var(--accent); font-weight: 600; font-size: 15px; }
+.landing .open svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+  transition: transform .2s cubic-bezier(.2, .8, .2, 1); }
+.landing li a:hover .open svg, .landing li a:focus-visible .open svg { transform: translateX(3px); }
+.landing-inner > * { animation: rise .6s cubic-bezier(.2, .8, .2, 1) both; }
+.landing-inner > .lede { animation-delay: .06s; }
+.landing-inner > ul { animation-delay: .12s; }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+
+@media (max-width: 900px) {
+  .top > div { gap: 20px; padding: 0 16px; }
+  .top nav { gap: 18px; }
+  .end { gap: 14px; }
+  .brand span { display: none; }
+  .landing { padding: 56px 16px; }
+  .landing li a { grid-template-columns: 44px minmax(0, 1fr) auto; gap: 14px; padding: 16px; }
+  .landing .mark { width: 44px; height: 44px; }
+  .landing .open { font-size: 0; gap: 0; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
