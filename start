@@ -1,0 +1,11 @@
+#!/bin/sh
+# Starts Chess Lab at http://127.0.0.1:8123
+set -e
+cd "$(dirname "$0")"
+[ -x bin/stockfish ] || ./setup.sh
+if [ ! -d web/dist ] || [ -n "$(find web/src web/index.html web/package.json -newer web/dist/index.html)" ]; then
+  (cd web && npm ci --silent && npm run build --silent)
+fi
+command -v claude >/dev/null || echo "Note: Chess Coach needs the Claude Code CLI ('claude'), logged in."
+echo "Chess Lab: http://127.0.0.1:8123"
+exec uv run uvicorn server:app --port 8123 --log-level warning
