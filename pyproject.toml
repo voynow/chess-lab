@@ -1,0 +1,20 @@
+[project]
+name = "chess-lab"
+version = "0.1.0"
+description = "A chess coach for your own chess.com games: puzzles, a blunder drill and Stockfish game reviews, coached by Claude."
+requires-python = ">=3.12"
+dependencies = [
+    "chess",
+ "fastapi",
+ "uvicorn",
+]
+
+[dependency-groups]
+dev = ["pytest", "httpx"]
+
+[tool.uv]
+package = false
+exclude-newer = "2026-12-10T00:00:00Z"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]

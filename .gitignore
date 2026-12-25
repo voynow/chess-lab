@@ -1,0 +1,17 @@
+.venv/
+node_modules/
+web/dist/
+bin/stockfish
+__pycache__/
+.pytest_cache/
+*.db-journal
+data/coach.db
+data/build.err
+data/server.log
+.DS_Store
+data/backups/
+sandbox/
+# everything in data/ is local: databases, logs, experiment output
+data/*
+!data/.gitkeep
+*.tsbuildinfo
