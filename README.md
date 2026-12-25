@@ -10,6 +10,17 @@ finding. Three tabs:
 - **Games**: every game reviewed by Stockfish: accuracy, a grade for every move (brilliant to blunder), the clock, your
   winning chance, the turning point, and whether you are trending up, week by week.
 
+![Solve a puzzle from your own game, ask "show me the idea here", and the coach takes over the board: it plays its line one move at a time, a note beside each piece](docs/coach.gif)
+
+**Every game, reviewed.** Step through any game: every move graded (here a brilliant knight sacrifice), the clock, the
+winning chance, the moments that mattered.
+
+![Stepping through a reviewed game: every move graded, a brilliant knight sacrifice, the clock and the winning chance](docs/review.gif)
+
+| Are you getting better? | The blunder drill |
+|---|---|
+| ![The Games tab: trends by week and every game ranked](docs/games.png) | ![A position right before a hung piece: look at their reply first](docs/blunders.png) |
+
 ```sh
 ./start      # then open http://127.0.0.1:8123
 ```
